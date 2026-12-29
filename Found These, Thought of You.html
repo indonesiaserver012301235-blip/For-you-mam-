@@ -1,0 +1,1079 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Found These, Thought of You 🌸</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Inter:wght@300;400;500;600&family=Great+Vibes&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-deep: #070511;
+      --bg-mid: #12091e;
+      --pink-glow: #ff85b3;
+      --pink-soft: #ffc2d9;
+      --rose-gold: #e6b8a2;
+      --cream: #fff5f8;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100%;
+      background: radial-gradient(ellipse at 50% 15%, #1d1030 0%, #0d0718 45%, #05030a 100%);
+      color: var(--cream);
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
+
+    .font-serif-romantic {
+      font-family: 'Cormorant Garamond', serif;
+    }
+
+    .font-script {
+      font-family: 'Great Vibes', cursive;
+    }
+
+    /* Fullscreen Star & Sakura Canvas */
+    #sky-canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* Glowing Crescent Moon */
+    .moon-wrap {
+      position: fixed;
+      top: 7%;
+      right: 9%;
+      z-index: 1;
+      pointer-events: none;
+      animation: floatMoon 8s ease-in-out infinite;
+    }
+
+    .moon {
+      width: 78px;
+      height: 78px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #fffdf9 0%, #fde6f0 55%, #f4bfd6 100%);
+      box-shadow:
+        0 0 28px rgba(255, 224, 238, 0.55),
+        0 0 70px rgba(255, 133, 179, 0.28),
+        0 0 120px rgba(255, 133, 179, 0.14);
+      position: relative;
+    }
+
+    .moon::after {
+      content: '';
+      position: absolute;
+      top: -8px;
+      right: -12px;
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      background: #140b24;
+      box-shadow: -4px 4px 18px rgba(20, 11, 36, 0.9);
+    }
+
+    @media (max-width: 640px) {
+      .moon { width: 54px; height: 54px; }
+      .moon::after { width: 47px; height: 47px; top: -6px; right: -9px; }
+    }
+
+    @keyframes floatMoon {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+    }
+
+    /* Glassmorphism Card */
+    .glass-card {
+      background: rgba(255, 240, 246, 0.055);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 194, 217, 0.22);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    }
+
+    /* Glowing Button */
+    .btn-glow {
+      background: linear-gradient(135deg, #ff5d9e 0%, #ff85b3 50%, #f3b0c3 100%);
+      color: #210715;
+      font-weight: 600;
+      box-shadow: 0 0 22px rgba(255, 107, 166, 0.45), 0 8px 20px rgba(0, 0, 0, 0.35);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
+    }
+
+    .btn-glow:hover {
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 0 32px rgba(255, 133, 179, 0.7), 0 10px 26px rgba(0, 0, 0, 0.45);
+      filter: brightness(1.05);
+    }
+
+    .btn-glow:active {
+      transform: translateY(0px) scale(0.98);
+    }
+
+    /* Step transitions */
+    .step-section {
+      display: none;
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .step-section.active {
+      display: flex;
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .step-section.fade-in {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Sakura Bouquet Glow */
+    .bouquet-glow {
+      filter: drop-shadow(0 0 24px rgba(255, 120, 175, 0.45)) drop-shadow(0 0 60px rgba(255, 133, 179, 0.22));
+      animation: gentleSway 6s ease-in-out infinite;
+      transform-origin: bottom center;
+    }
+
+    @keyframes gentleSway {
+      0%, 100% { transform: rotate(-1.2deg); }
+      50% { transform: rotate(1.2deg); }
+    }
+
+    /* Balloons */
+    .balloon-btn {
+      position: relative;
+      cursor: pointer;
+      transition: transform 0.25s ease;
+      animation: balloonBob 3.8s ease-in-out infinite;
+    }
+    .balloon-btn:hover { transform: scale(1.08); }
+    .balloon-btn:nth-child(2) { animation-delay: 0.6s; }
+    .balloon-btn:nth-child(3) { animation-delay: 1.2s; }
+    .balloon-btn:nth-child(4) { animation-delay: 1.8s; }
+    .balloon-btn:nth-child(5) { animation-delay: 2.3s; }
+
+    @keyframes balloonBob {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    .balloon-shape {
+      width: 78px;
+      height: 94px;
+      border-radius: 50% 50% 48% 48% / 44% 44% 56% 56%;
+      position: relative;
+      box-shadow: inset -10px -12px 22px rgba(0,0,0,0.18), 0 0 24px rgba(255, 150, 190, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .balloon-shape::before {
+      content: '';
+      position: absolute;
+      top: 14px;
+      left: 16px;
+      width: 14px;
+      height: 26px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.42);
+      transform: rotate(22deg);
+    }
+    .balloon-string {
+      width: 1.5px;
+      height: 36px;
+      background: linear-gradient(to bottom, rgba(255, 210, 228, 0.7), transparent);
+      margin: 0 auto;
+    }
+
+    .pop-particle {
+      position: fixed;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 60;
+      animation: burst 0.7s ease-out forwards;
+    }
+    @keyframes burst {
+      0% { transform: translate(0, 0) scale(1); opacity: 1; }
+      100% { transform: translate(var(--tx), var(--ty)) scale(0.2); opacity: 0; }
+    }
+
+    /* Cake & Flames */
+    .flame {
+      width: 12px;
+      height: 22px;
+      background: radial-gradient(circle at 50% 70%, #fffbe0 0%, #ffb703 48%, #ff4d6d 95%);
+      border-radius: 50% 50% 50% 50% / 65% 65% 35% 35%;
+      box-shadow: 0 0 14px rgba(255, 190, 70, 0.85), 0 0 28px rgba(255, 120, 150, 0.55);
+      animation: flicker 0.32s ease-in-out infinite alternate;
+      transform-origin: bottom center;
+      transition: opacity 0.45s ease, transform 0.45s ease;
+    }
+    .flame.out {
+      opacity: 0;
+      transform: scale(0.2) translateY(-10px);
+    }
+    @keyframes flicker {
+      0% { transform: scale(1) rotate(-3deg); }
+      100% { transform: scale(1.08, 0.94) rotate(3deg); }
+    }
+
+    /* Flip Cards */
+    .flip-card {
+      perspective: 1000px;
+      height: 150px;
+      cursor: pointer;
+    }
+    .flip-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.65s cubic-bezier(0.4, 0.2, 0.2, 1);
+      transform-style: preserve-3d;
+    }
+    .flip-card.flipped .flip-inner {
+      transform: rotateY(180deg);
+    }
+    .flip-front, .flip-back {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      text-align: center;
+    }
+    .flip-back {
+      transform: rotateY(180deg);
+      background: linear-gradient(145deg, rgba(255, 133, 179, 0.22), rgba(230, 184, 162, 0.14));
+      border: 1px solid rgba(255, 194, 217, 0.45);
+    }
+
+    /* Polaroid / Memory Gallery Card */
+    .polaroid-card {
+      background: rgba(255, 245, 249, 0.08);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 194, 217, 0.26);
+      border-radius: 1rem;
+      padding: 0.75rem 0.75rem 1.15rem;
+      transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+    }
+    .polaroid-card:hover {
+      transform: translateY(-6px) rotate(0deg) !important;
+      border-color: rgba(255, 160, 200, 0.65);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.5), 0 0 24px rgba(255, 133, 179, 0.22);
+    }
+
+    /* Envelope Animation */
+    .envelope-container {
+      position: relative;
+      width: 300px;
+      height: 200px;
+      cursor: pointer;
+      transition: transform 0.3s ease;
+    }
+    .envelope-container:hover {
+      transform: scale(1.03);
+    }
+    .envelope-body {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(160deg, #fce2ec 0%, #f5c2d4 100%);
+      border-radius: 0.75rem;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55), 0 0 30px rgba(255, 133, 179, 0.25);
+      overflow: hidden;
+    }
+    .envelope-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 0;
+      height: 0;
+      border-left: 150px solid transparent;
+      border-right: 150px solid transparent;
+      border-top: 112px solid #f0b0c8;
+      transform-origin: top center;
+      transition: transform 0.7s ease;
+      z-index: 4;
+    }
+    .envelope-container.open .envelope-flap {
+      transform: rotateX(180deg);
+      z-index: 1;
+    }
+    .wax-seal {
+      position: absolute;
+      top: 86px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #ff5c8a 0%, #b5174a 100%);
+      box-shadow: 0 4px 14px rgba(120, 10, 45, 0.6);
+      z-index: 5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.4s ease, transform 0.4s ease;
+    }
+    .envelope-container.open .wax-seal {
+      opacity: 0;
+      transform: translateX(-50%) scale(0.5);
+    }
+
+    /* Gift Box */
+    .gift-box {
+      position: relative;
+      width: 140px;
+      height: 120px;
+      cursor: pointer;
+      transition: transform 0.3s ease;
+      animation: giftPulse 2.4s ease-in-out infinite;
+    }
+    .gift-box:hover { transform: scale(1.06); }
+    @keyframes giftPulse {
+      0%, 100% { filter: drop-shadow(0 0 18px rgba(255, 133, 179, 0.4)); }
+      50% { filter: drop-shadow(0 0 34px rgba(255, 133, 179, 0.78)); }
+    }
+    .gift-lid {
+      transition: transform 0.65s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.6s ease;
+      transform-origin: left bottom;
+    }
+    .gift-box.opened .gift-lid {
+      transform: translateY(-55px) rotate(-28deg);
+      opacity: 0;
+    }
+  </style>
+</head>
+<body class="relative min-h-screen flex flex-col justify-between selection:bg-pink-400/30 selection:text-pink-100">
+  <!-- Background Starry Night & Drifting Sakura Petals Canvas -->
+  <canvas id="sky-canvas"></canvas>
+
+  <!-- Glowing Crescent Moon -->
+  <div class="moon-wrap" aria-hidden="true">
+    <div class="moon"></div>
+  </div>
+
+  <!-- Top Navigation & Step Progress Bar -->
+  <header class="relative z-20 w-full max-w-5xl mx-auto px-4 pt-4 pb-2 flex items-center justify-between gap-3">
+    <button onclick="goToStep(0)" class="flex items-center gap-2 text-pink-200/90 hover:text-pink-100 transition p-1.5 rounded-full">
+      <span class="text-lg">🌸</span>
+      <span class="font-serif-romantic italic text-base sm:text-lg tracking-wide hidden sm:inline">found these, thought of you.</span>
+    </button>
+
+    <!-- Progress Dots -->
+    <div class="flex items-center gap-1.5 sm:gap-2" id="progress-dots" aria-label="Surprise progress"></div>
+
+    <!-- Quick Jump to Gallery -->
+    <button onclick="goToStep(4)" class="glass-card px-3 py-1.5 rounded-full text-xs sm:text-sm text-pink-100 hover:bg-pink-400/20 transition flex items-center gap-1.5 border border-pink-200/30">
+      <span>📸</span>
+      <span>Gallery (7)</span>
+    </button>
+  </header>
+
+  <!-- Main Multi-Step Content -->
+  <main class="relative z-10 flex-1 w-full max-w-5xl mx-auto px-4 py-6 flex items-center justify-center">
+
+    <!-- STEP 0: Welcome / Invite Screen -->
+    <section id="step-0" class="step-section active flex-col items-center text-center w-full max-w-2xl">
+      <!-- Centerpiece Glowing Sakura Bouquet SVG -->
+      <div class="bouquet-glow w-56 h-56 sm:w-64 sm:h-64 mb-4">
+        <svg viewBox="0 0 260 280" class="w-full h-full" aria-label="Glowing pink sakura bouquet">
+          <defs>
+            <radialGradient id="blossomGlow" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#fff0f6" />
+              <stop offset="50%" stop-color="#ff85b3" />
+              <stop offset="100%" stop-color="#e04582" stop-opacity="0.85" />
+            </radialGradient>
+            <linearGradient id="ribbonGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#ffd1e1" />
+              <stop offset="50%" stop-color="#ff6b9e" />
+              <stop offset="100%" stop-color="#c9386b" />
+            </linearGradient>
+            <linearGradient id="stemGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#d88ea6" />
+              <stop offset="100%" stop-color="#7a4258" />
+            </linearGradient>
+          </defs>
+          <!-- Soft Wrap -->
+          <path d="M55,130 L130,255 L205,130 Q130,155 55,130 Z" fill="rgba(255,214,230,0.14)" stroke="rgba(255,194,217,0.45)" stroke-width="1.5" />
+          <!-- Stems -->
+          <g stroke="url(#stemGrad)" stroke-width="2.5" stroke-linecap="round">
+            <line x1="130" y1="242" x2="82" y2="95" />
+            <line x1="130" y1="242" x2="108" y2="75" />
+            <line x1="130" y1="242" x2="132" y2="62" />
+            <line x1="130" y1="242" x2="156" y2="78" />
+            <line x1="130" y1="242" x2="180" y2="100" />
+            <line x1="130" y1="242" x2="96" y2="122" />
+            <line x1="130" y1="242" x2="165" y2="124" />
+          </g>
+          <!-- Sakura Blossoms Cluster -->
+          <g fill="url(#blossomGlow)">
+            <!-- Blossom helper positions -->
+            <g transform="translate(82,92) scale(0.95)"><circle cx="0" cy="-12" r="9"/><circle cx="11" cy="-3" r="9"/><circle cx="7" cy="10" r="9"/><circle cx="-7" cy="10" r="9"/><circle cx="-11" cy="-3" r="9"/><circle cx="0" cy="0" r="5" fill="#fff5a5"/></g>
+            <g transform="translate(110,72) scale(1.05)"><circle cx="0" cy="-12" r="9"/><circle cx="11" cy="-3" r="9"/><circle cx="7" cy="10" r="9"/><circle cx="-7" cy="10" r="9"/><circle cx="-11" cy="-3" r="9"/><circle cx="0" cy="0" r="5" fill="#fff5a5"/></g>
+            <g transform="translate(135,58) scale(1.12)"><circle cx="0" cy="-12" r="9"/><circle cx="11" cy="-3" r="9"/><circle cx="7" cy="10" r="9"/><circle cx="-7" cy="10" r="9"/><circle cx="-11" cy="-3" r="9"/><circle cx="0" cy="0" r="5" fill="#fff5a5"/></g>
+            <g transform="translate(162,76) scale(1)"><circle cx="0" cy="-12" r="9"/><circle cx="11" cy="-3" r="9"/><circle cx="7" cy="10" r="9"/><circle cx="-7" cy="10" r="9"/><circle cx="-11" cy="-3" r="9"/><circle cx="0" cy="0" r="5" fill="#fff5a5"/></g>
+            <g transform="translate(182,102) scale(0.92)"><circle cx="0" cy="-12" r="9"/><circle cx="11" cy="-3" r="9"/><circle cx="7" cy="10" r="9"/><circle cx="-7" cy="10" r="9"/><circle cx="-11" cy="-3" r="9"/><circle cx="0" cy="0" r="5" fill="#fff5a5"/></g>
+            <g transform="translate(100,118) scale(1)"><circle cx="0" cy="-12" r="9"/><circle cx="11" cy="-3" r="9"/><circle cx="7" cy="10" r="9"/><circle cx="-7" cy="10" r="9"/><circle cx="-11" cy="-3" r="9"/><circle cx="0" cy="0" r="5" fill="#fff5a5"/></g>
+            <g transform="translate(132,104) scale(1.15)"><circle cx="0" cy="-12" r="9"/><circle cx="11" cy="-3" r="9"/><circle cx="7" cy="10" r="9"/><circle cx="-7" cy="10" r="9"/><circle cx="-11" cy="-3" r="9"/><circle cx="0" cy="0" r="5" fill="#fff5a5"/></g>
+            <g transform="translate(158,120) scale(0.98)"><circle cx="0" cy="-12" r="9"/><circle cx="11" cy="-3" r="9"/><circle cx="7" cy="10" r="9"/><circle cx="-7" cy="10" r="9"/><circle cx="-11" cy="-3" r="9"/><circle cx="0" cy="0" r="5" fill="#fff5a5"/></g>
+          </g>
+          <!-- Soft Ribbon Bow -->
+          <g fill="url(#ribbonGrad)">
+            <path d="M130,206 C100,185 82,202 102,216 C112,222 124,216 130,208 Z" />
+            <path d="M130,206 C160,185 178,202 158,216 C148,222 136,216 130,208 Z" />
+            <path d="M126,212 L110,256 L122,250 L130,214 Z" />
+            <path d="M134,212 L150,256 L138,250 L130,214 Z" />
+            <circle cx="130" cy="208" r="8" fill="#ffe0eb" />
+          </g>
+        </svg>
+      </div>
+
+      <p class="font-serif-romantic italic text-3xl sm:text-5xl text-pink-100 tracking-wide mb-3 drop-shadow-[0_0_20px_rgba(255,133,179,0.5)]">
+        "found these, thought of you."
+      </p>
+      <p class="text-pink-200/80 text-sm sm:text-base max-w-md mb-8 leading-relaxed">
+        Under this quiet starry sky, I put together a little surprise filled with glowing blossoms, sweet notes, and our favorite memories.
+        <br /><span class="text-pink-100 font-medium mt-2 inline-block">Are you ready for a little surprise?</span>
+      </p>
+
+      <div class="flex flex-wrap items-center justify-center gap-4">
+        <button onclick="goToStep(1)" class="btn-glow px-8 py-3.5 rounded-full text-sm sm:text-base tracking-wide">
+          Yes, let's begin ✨
+        </button>
+      </div>
+    </section>
+
+    <!-- STEP 1: Balloon Pop Message Reveal -->
+    <section id="step-1" class="step-section flex-col items-center text-center w-full max-w-3xl">
+      <div class="glass-card rounded-3xl p-6 sm:p-10 w-full">
+        <p class="text-xs uppercase tracking-[0.25em] text-pink-300/80 mb-2">Step 2 · Little Wishes</p>
+        <h2 class="font-serif-romantic italic text-3xl sm:text-4xl text-pink-100 mb-2">Pop the Balloons</h2>
+        <p class="text-pink-200/75 text-sm sm:text-base mb-8">Tap each glowing balloon to reveal a hidden message from my heart.</p>
+
+        <div id="balloon-grid" class="flex flex-wrap items-end justify-center gap-5 sm:gap-7 min-h-[160px] mb-6">
+          <!-- Balloons injected via JS -->
+        </div>
+
+        <div id="balloon-messages" class="space-y-2.5 max-w-lg mx-auto mb-6"></div>
+
+        <div class="flex items-center justify-center gap-4 mt-4">
+          <button onclick="goToStep(0)" class="px-5 py-2.5 rounded-full text-sm text-pink-200/80 hover:text-pink-100 border border-pink-200/20 transition">← Back</button>
+          <button id="balloon-next-btn" onclick="goToStep(2)" class="btn-glow px-7 py-2.5 rounded-full text-sm hidden">Next: Make a Wish →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 2: Make a Wish (Cake Step) -->
+    <section id="step-2" class="step-section flex-col items-center text-center w-full max-w-2xl">
+      <div class="glass-card rounded-3xl p-6 sm:p-10 w-full">
+        <p class="text-xs uppercase tracking-[0.25em] text-pink-300/80 mb-2">Step 3 · A Special Moment</p>
+        <h2 class="font-serif-romantic italic text-3xl sm:text-4xl text-pink-100 mb-2">Make a Wish</h2>
+        <p id="cake-subtitle" class="text-pink-200/75 text-sm sm:text-base mb-8">Close your eyes, think of something wonderful, and tap the cake to blow out the candles.</p>
+
+        <!-- Glowing Animated Cake -->
+        <div class="flex flex-col items-center justify-center my-4 cursor-pointer select-none" onclick="blowOutCandles()" role="button" aria-label="Blow out candles">
+          <!-- Candles -->
+          <div class="flex items-end justify-center gap-6 mb-[-2px] z-10">
+            <div class="flex flex-col items-center">
+              <div class="flame mb-1"></div>
+              <div class="w-3 h-10 rounded-t-sm bg-gradient-to-b from-pink-100 to-pink-300"></div>
+            </div>
+            <div class="flex flex-col items-center">
+              <div class="flame mb-1"></div>
+              <div class="w-3 h-12 rounded-t-sm bg-gradient-to-b from-rose-100 to-rose-300"></div>
+            </div>
+            <div class="flex flex-col items-center">
+              <div class="flame mb-1"></div>
+              <div class="w-3 h-10 rounded-t-sm bg-gradient-to-b from-pink-100 to-pink-300"></div>
+            </div>
+          </div>
+          <!-- Cake Top Tier -->
+          <div class="w-40 h-14 rounded-t-2xl bg-gradient-to-b from-pink-200 to-pink-400 relative shadow-inner border-b border-pink-100/40">
+            <div class="absolute top-0 inset-x-0 h-4 bg-white/85 rounded-t-2xl rounded-b-lg"></div>
+          </div>
+          <!-- Cake Bottom Tier -->
+          <div class="w-56 h-20 rounded-t-xl rounded-b-2xl bg-gradient-to-b from-rose-300 to-pink-500 relative shadow-[0_12px_35px_rgba(255,100,160,0.4)]">
+            <div class="absolute top-0 inset-x-0 h-5 bg-pink-50/90 rounded-b-xl"></div>
+            <div class="flex justify-around pt-8 text-lg opacity-90">
+              <span>🌸</span><span>✨</span><span>🌸</span>
+            </div>
+          </div>
+          <!-- Plate -->
+          <div class="w-64 h-3.5 rounded-full bg-gradient-to-r from-pink-100/40 via-white/80 to-pink-100/40 mt-1 shadow-lg"></div>
+        </div>
+
+        <p id="wish-revealed" class="hidden font-serif-romantic italic text-xl sm:text-2xl text-pink-100 mt-6 mb-4">
+          May every dream in your heart bloom softly and brightly, just like sakura under the moonlight. 🌸✨
+        </p>
+
+        <div class="flex items-center justify-center gap-4 mt-6">
+          <button onclick="goToStep(1)" class="px-5 py-2.5 rounded-full text-sm text-pink-200/80 hover:text-pink-100 border border-pink-200/20 transition">← Back</button>
+          <button id="cake-next-btn" onclick="goToStep(3)" class="btn-glow px-7 py-2.5 rounded-full text-sm">Next: Why You're Special →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 3: Glowing Sakura Bouquet & Reason Cards -->
+    <section id="step-3" class="step-section flex-col items-center text-center w-full max-w-4xl">
+      <div class="glass-card rounded-3xl p-6 sm:p-10 w-full">
+        <p class="text-xs uppercase tracking-[0.25em] text-pink-300/80 mb-2">Step 4 · Soft Reasons</p>
+        <h2 class="font-serif-romantic italic text-3xl sm:text-4xl text-pink-100 mb-2">Why You Mean So Much</h2>
+        <p class="text-pink-200/75 text-sm sm:text-base mb-8">Tap each glowing blossom card to flip it over.</p>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+          <div class="flip-card" onclick="this.classList.toggle('flipped')">
+            <div class="flip-inner">
+              <div class="flip-front glass-card">
+                <span class="text-3xl mb-2">🌸</span>
+                <span class="font-serif-romantic italic text-lg text-pink-100">Tap to reveal</span>
+              </div>
+              <div class="flip-back">
+                <p class="font-serif-romantic italic text-lg text-pink-100 leading-snug">Your gentle warmth turns ordinary days into my favorite memories.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="flip-card" onclick="this.classList.toggle('flipped')">
+            <div class="flip-inner">
+              <div class="flip-front glass-card">
+                <span class="text-3xl mb-2">🌙</span>
+                <span class="font-serif-romantic italic text-lg text-pink-100">Tap to reveal</span>
+              </div>
+              <div class="flip-back">
+                <p class="font-serif-romantic italic text-lg text-pink-100 leading-snug">You bring calm, softness, and light wherever you go.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="flip-card" onclick="this.classList.toggle('flipped')">
+            <div class="flip-inner">
+              <div class="flip-front glass-card">
+                <span class="text-3xl mb-2">✨</span>
+                <span class="font-serif-romantic italic text-lg text-pink-100">Tap to reveal</span>
+              </div>
+              <div class="flip-back">
+                <p class="font-serif-romantic italic text-lg text-pink-100 leading-snug">Your smile feels like the very first star appearing in the night sky.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="flip-card" onclick="this.classList.toggle('flipped')">
+            <div class="flip-inner">
+              <div class="flip-front glass-card">
+                <span class="text-3xl mb-2">💗</span>
+                <span class="font-serif-romantic italic text-lg text-pink-100">Tap to reveal</span>
+              </div>
+              <div class="flip-back">
+                <p class="font-serif-romantic italic text-lg text-pink-100 leading-snug">Simply being yourself makes the world a much prettier place.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-center gap-4">
+          <button onclick="goToStep(2)" class="px-5 py-2.5 rounded-full text-sm text-pink-200/80 hover:text-pink-100 border border-pink-200/20 transition">← Back</button>
+          <button onclick="goToStep(4)" class="btn-glow px-7 py-2.5 rounded-full text-sm">Open Memory Gallery (7) →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 4: Memory Gallery (7 Photos Section) -->
+    <section id="step-4" class="step-section flex-col items-center text-center w-full max-w-5xl">
+      <div class="glass-card rounded-3xl p-5 sm:p-8 w-full">
+        <p class="text-xs uppercase tracking-[0.25em] text-pink-300/80 mb-2">Step 5 · Memory Gallery</p>
+        <h2 class="font-serif-romantic italic text-3xl sm:text-4xl text-pink-100 mb-2">Moments I Treasure</h2>
+        <p class="text-pink-200/75 text-sm sm:text-base max-w-xl mx-auto mb-6">
+          Tap any photo to zoom in, or use <span class="text-pink-200 font-medium">Upload / Replace</span> on a card to load your local image right inside the browser.
+        </p>
+
+        <div id="gallery-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5 mb-8">
+          <!-- 7 photo cards rendered via JS -->
+        </div>
+
+        <div class="flex items-center justify-center gap-4">
+          <button onclick="goToStep(3)" class="px-5 py-2.5 rounded-full text-sm text-pink-200/80 hover:text-pink-100 border border-pink-200/20 transition">← Back</button>
+          <button onclick="goToStep(5)" class="btn-glow px-7 py-2.5 rounded-full text-sm">Read Love Letter →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 5: Tap-to-Open Love Letter -->
+    <section id="step-5" class="step-section flex-col items-center text-center w-full max-w-2xl">
+      <div class="glass-card rounded-3xl p-6 sm:p-10 w-full flex flex-col items-center">
+        <p class="text-xs uppercase tracking-[0.25em] text-pink-300/80 mb-2">Step 6 · A Letter For You</p>
+        <h2 class="font-serif-romantic italic text-3xl sm:text-4xl text-pink-100 mb-6">Tap the Envelope to Open</h2>
+
+        <!-- Interactive Envelope -->
+        <div id="envelope" class="envelope-container mb-6" onclick="openEnvelope()">
+          <div class="envelope-body flex items-end justify-center pb-5">
+            <span class="font-script text-2xl text-rose-700/80">For someone special</span>
+          </div>
+          <div class="envelope-flap"></div>
+          <div class="wax-seal">
+            <span class="text-white text-lg">💗</span>
+          </div>
+        </div>
+
+        <!-- Revealed Letter -->
+        <div id="letter-content" class="hidden w-full text-left bg-[#fff7fa] text-[#3a1d2d] rounded-2xl p-6 sm:p-8 shadow-2xl border border-pink-200/80 mb-6">
+          <p class="font-script text-3xl text-rose-500 mb-3">My Dearest,</p>
+          <div class="font-serif-romantic text-lg sm:text-xl leading-relaxed space-y-3">
+            <p>
+              I saw these glowing sakura blossoms and immediately thought of you. In a world that moves so fast, you are the quiet, beautiful moment that makes everything feel soft and bright again.
+            </p>
+            <p>
+              Thank you for your kindness, your laughter, and every little memory we share. I hope this tiny starry corner of the internet brings a smile to your face tonight.
+            </p>
+            <p>
+              No matter where the days take us, I'm always wishing you happiness, warmth, and all the lovely things your heart deserves.
+            </p>
+          </div>
+          <p class="font-serif-romantic italic text-right text-xl text-rose-600 mt-5">
+            Always thinking of you, 🌸
+          </p>
+        </div>
+
+        <div class="flex items-center justify-center gap-4 mt-2">
+          <button onclick="goToStep(4)" class="px-5 py-2.5 rounded-full text-sm text-pink-200/80 hover:text-pink-100 border border-pink-200/20 transition">← Back</button>
+          <button onclick="goToStep(6)" class="btn-glow px-7 py-2.5 rounded-full text-sm">One Last Surprise →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 6: Gift Reveal & Ending Screen -->
+    <section id="step-6" class="step-section flex-col items-center text-center w-full max-w-2xl">
+      <div class="glass-card rounded-3xl p-6 sm:p-10 w-full flex flex-col items-center">
+        <p class="text-xs uppercase tracking-[0.25em] text-pink-300/80 mb-2">Final Step · One Last Thing</p>
+        <h2 class="font-serif-romantic italic text-3xl sm:text-4xl text-pink-100 mb-3">Open Your Gift</h2>
+        <p class="text-pink-200/75 text-sm sm:text-base mb-8">Tap the glowing gift box for a little shower of sakura blossoms.</p>
+
+        <!-- Gift Box SVG -->
+        <div id="gift-box" class="gift-box mb-6" onclick="openGift()">
+          <svg viewBox="0 0 140 120" class="w-full h-full">
+            <!-- Box Body -->
+            <rect x="20" y="48" width="100" height="68" rx="10" fill="url(#ribbonGrad)" />
+            <rect x="62" y="48" width="16" height="68" fill="#ffe0eb" opacity="0.9" />
+            <!-- Lid -->
+            <g class="gift-lid">
+              <rect x="12" y="30" width="116" height="24" rx="7" fill="#ff74a6" />
+              <rect x="62" y="30" width="16" height="24" fill="#fff0f6" />
+              <!-- Bow -->
+              <path d="M70,30 C48,8 28,22 50,30 Z" fill="#ffd6e6" />
+              <path d="M70,30 C92,8 112,22 90,30 Z" fill="#ffd6e6" />
+              <circle cx="70" cy="28" r="6" fill="#ff5d9e" />
+            </g>
+          </svg>
+        </div>
+
+        <div id="gift-message" class="hidden space-y-3 max-w-md mb-6">
+          <p class="font-serif-romantic italic text-3xl sm:text-4xl text-pink-100">Lots of love for you 💗</p>
+          <p class="text-pink-200/85 text-sm sm:text-base leading-relaxed">
+            You mean so much, and I hope this little starry sakura surprise made your heart smile tonight.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-center gap-4 mt-4">
+          <button onclick="goToStep(5)" class="px-5 py-2.5 rounded-full text-sm text-pink-200/80 hover:text-pink-100 border border-pink-200/20 transition">← Back</button>
+          <button onclick="replaySurprise()" class="btn-glow px-7 py-2.5 rounded-full text-sm">Replay Surprise ↻</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="relative z-10 w-full text-center py-4 text-xs text-pink-200/50">
+    Made with stardust & sakura petals 🌸
+  </footer>
+
+  <!-- Lightbox Modal for Gallery -->
+  <div id="lightbox" class="fixed inset-0 z-50 bg-black/85 backdrop-blur-md hidden items-center justify-center p-4" onclick="closeLightbox(event)">
+    <div class="relative max-w-3xl w-full flex flex-col items-center">
+      <button onclick="closeLightbox()" class="self-end mb-3 text-pink-100 bg-white/10 hover:bg-white/20 px-4 py-1.5 rounded-full text-sm transition">✕ Close</button>
+      <img id="lightbox-img" src="" alt="Zoomed memory" class="max-h-[75vh] w-auto rounded-2xl shadow-2xl border border-pink-200/30 object-contain" />
+      <p id="lightbox-caption" class="font-serif-romantic italic text-xl text-pink-100 mt-4 text-center"></p>
+    </div>
+  </div>
+
+  <script>
+    /* =====================================================================
+       1. Starry Night Sky & Drifting Sakura Petals Canvas
+    ===================================================================== */
+    const canvas = document.getElementById('sky-canvas');
+    const ctx = canvas.getContext('2d');
+    let stars = [];
+    let petals = [];
+    let burstPetals = [];
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+
+    function initSky() {
+      resizeCanvas();
+      stars = Array.from({ length: 130 }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        r: Math.random() * 1.6 + 0.3,
+        alpha: Math.random(),
+        speed: Math.random() * 0.015 + 0.005
+      }));
+
+      petals = Array.from({ length: 34 }, () => createPetal(true));
+    }
+
+    function createPetal(randomY = false) {
+      return {
+        x: Math.random() * canvas.width,
+        y: randomY ? Math.random() * canvas.height : -20,
+        size: Math.random() * 7 + 5,
+        speedY: Math.random() * 0.9 + 0.45,
+        speedX: Math.random() * 0.6 - 0.3,
+        rot: Math.random() * Math.PI * 2,
+        rotSpeed: (Math.random() - 0.5) * 0.03,
+        alpha: Math.random() * 0.55 + 0.35
+      };
+    }
+
+    function spawnSakuraShower(count = 60) {
+      for (let i = 0; i < count; i++) {
+        burstPetals.push({
+          x: Math.random() * canvas.width,
+          y: -15 - Math.random() * 180,
+          size: Math.random() * 9 + 6,
+          speedY: Math.random() * 2.2 + 1.2,
+          speedX: Math.random() * 1.4 - 0.7,
+          rot: Math.random() * Math.PI * 2,
+          rotSpeed: (Math.random() - 0.5) * 0.06,
+          alpha: 0.9
+        });
+      }
+    }
+
+    function drawPetal(p) {
+      ctx.save();
+      ctx.translate(p.x, p.y);
+      ctx.rotate(p.rot);
+      ctx.globalAlpha = p.alpha;
+      ctx.fillStyle = '#ff99c2';
+      ctx.shadowColor = '#ff5d9e';
+      ctx.shadowBlur = 10;
+      ctx.beginPath();
+      ctx.ellipse(0, 0, p.size, p.size * 0.55, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    }
+
+    function animateSky() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      // Twinkling stars
+      stars.forEach(s => {
+        s.alpha += s.speed;
+        const glow = (Math.sin(s.alpha) + 1) / 2;
+        ctx.fillStyle = `rgba(255, 240, 248, ${0.25 + glow * 0.75})`;
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+        ctx.fill();
+      });
+
+      // Gentle drifting petals
+      petals.forEach((p, idx) => {
+        p.y += p.speedY;
+        p.x += p.speedX + Math.sin(p.y * 0.015) * 0.35;
+        p.rot += p.rotSpeed;
+        drawPetal(p);
+        if (p.y > canvas.height + 20) petals[idx] = createPetal(false);
+      });
+
+      // Extra shower petals (e.g. gift reveal)
+      for (let i = burstPetals.length - 1; i >= 0; i--) {
+        const p = burstPetals[i];
+        p.y += p.speedY;
+        p.x += p.speedX + Math.sin(p.y * 0.02) * 0.6;
+        p.rot += p.rotSpeed;
+        p.alpha -= 0.002;
+        drawPetal(p);
+        if (p.y > canvas.height + 30 || p.alpha <= 0) burstPetals.splice(i, 1);
+      }
+
+      requestAnimationFrame(animateSky);
+    }
+
+    window.addEventListener('resize', resizeCanvas);
+
+    /* =====================================================================
+       2. Multi-Step Navigation & Progress Dots
+    ===================================================================== */
+    const totalSteps = 7;
+    let currentStep = 0;
+
+    function renderProgressDots() {
+      const container = document.getElementById('progress-dots');
+      container.innerHTML = '';
+      for (let i = 0; i < totalSteps; i++) {
+        const dot = document.createElement('button');
+        dot.setAttribute('aria-label', `Go to step ${i + 1}`);
+        dot.onclick = () => goToStep(i);
+        dot.className = `h-2 rounded-full transition-all duration-300 ${
+          i === currentStep
+            ? 'w-6 bg-pink-300 shadow-[0_0_10px_rgba(255,133,179,0.8)]'
+            : 'w-2 bg-pink-200/30 hover:bg-pink-200/60'
+        }`;
+        container.appendChild(dot);
+      }
+    }
+
+    function goToStep(stepIndex) {
+      document.querySelectorAll('.step-section').forEach((sec, idx) => {
+        if (idx === stepIndex) {
+          sec.classList.add('active');
+          setTimeout(() => sec.classList.add('fade-in'), 20);
+        } else {
+          sec.classList.remove('active', 'fade-in');
+        }
+      });
+      currentStep = stepIndex;
+      renderProgressDots();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /* =====================================================================
+       3. Balloon Pop Interaction (Step 1)
+    ===================================================================== */
+    const balloonData = [
+      { color: 'linear-gradient(135deg,#ffd1e3,#ff7aa2)', msg: 'You make every little moment softer. 🌸' },
+      { color: 'linear-gradient(135deg,#e4d1ff,#b28dff)', msg: 'Your smile is my favorite view. ✨' },
+      { color: 'linear-gradient(135deg,#ffe5d9,#f4a698)', msg: 'So grateful to know you. 💗' },
+      { color: 'linear-gradient(135deg,#d1f0ff,#7bc9ff)', msg: 'You shine brighter than the night sky. 🌙' },
+      { color: 'linear-gradient(135deg,#ffc2d9,#ff5d9e)', msg: 'Always rooting for your happiness. 💕' }
+    ];
+    let poppedCount = 0;
+
+    function initBalloons() {
+      const grid = document.getElementById('balloon-grid');
+      const messages = document.getElementById('balloon-messages');
+      const nextBtn = document.getElementById('balloon-next-btn');
+      grid.innerHTML = '';
+      messages.innerHTML = '';
+      nextBtn.classList.add('hidden');
+      poppedCount = 0;
+
+      balloonData.forEach((b, idx) => {
+        const wrapper = document.createElement('button');
+        wrapper.className = 'balloon-btn focus:outline-none';
+        wrapper.setAttribute('aria-label', `Pop balloon ${idx + 1}`);
+        wrapper.innerHTML = `
+          <div class="balloon-shape" style="background: ${b.color};">
+            <span class="text-white/90 text-sm font-medium">Tap</span>
+          </div>
+          <div class="balloon-string"></div>
+        `;
+        wrapper.onclick = (e) => popBalloon(wrapper, b.msg, e);
+        grid.appendChild(wrapper);
+      });
+    }
+
+    function popBalloon(el, msg, event) {
+      if (el.dataset.popped) return;
+      el.dataset.popped = 'true';
+
+      const rect = el.getBoundingClientRect();
+      const cx = rect.left + rect.width / 2;
+      const cy = rect.top + rect.height / 2;
+
+      for (let i = 0; i < 14; i++) {
+        const p = document.createElement('span');
+        p.className = 'pop-particle';
+        const angle = (Math.PI * 2 * i) / 14;
+        const dist = 35 + Math.random() * 45;
+        p.style.left = `${cx}px`;
+        p.style.top = `${cy}px`;
+        p.style.background = i % 2 === 0 ? '#ff85b3' : '#ffe0eb';
+        p.style.setProperty('--tx', `${Math.cos(angle) * dist}px`);
+        p.style.setProperty('--ty', `${Math.sin(angle) * dist}px`);
+        document.body.appendChild(p);
+        setTimeout(() => p.remove(), 750);
+      }
+
+      el.style.opacity = '0';
+      el.style.pointerEvents = 'none';
+      el.style.transform = 'scale(0.3)';
+
+      const pill = document.createElement('div');
+      pill.className = 'glass-card px-4 py-2.5 rounded-2xl text-pink-100 font-serif-romantic italic text-lg sm:text-xl';
+      pill.textContent = msg;
+      document.getElementById('balloon-messages').appendChild(pill);
+
+      poppedCount++;
+      if (poppedCount === balloonData.length) {
+        document.getElementById('balloon-next-btn').classList.remove('hidden');
+      }
+    }
+
+    /* =====================================================================
+       4. Cake Candle Blow Out (Step 2)
+    ===================================================================== */
+    let candlesBlown = false;
+    function blowOutCandles() {
+      if (candlesBlown) return;
+      candlesBlown = true;
+      document.querySelectorAll('.flame').forEach(f => f.classList.add('out'));
+      document.getElementById('wish-revealed').classList.remove('hidden');
+      document.getElementById('cake-subtitle').textContent = 'Your wish has been sent to the stars ✨';
+      spawnSakuraShower(28);
+    }
+
+    /* =====================================================================
+       5. 7-Photo Memory Gallery (Step 4)
+    ===================================================================== */
+    const galleryPhotos = [
+      { file: '6268.jpg', caption: 'Sweetest glow', tilt: '-1.5deg' },
+      { file: '7083.jpg', caption: 'Timeless grace', tilt: '1.2deg' },
+      { file: '5645.jpg', caption: 'Soft sunlight', tilt: '-1deg' },
+      { file: '5657.jpg', caption: 'Quiet beauty', tilt: '1.6deg' },
+      { file: '2740.jpg', caption: 'Always radiant', tilt: '-1.3deg' },
+      { file: '4514.jpg', caption: 'Warm moment', tilt: '1deg' },
+      { file: '122.jpg', caption: 'My favorite frame', tilt: '-0.8deg' }
+    ];
+
+    function initGallery() {
+      const grid = document.getElementById('gallery-grid');
+      grid.innerHTML = '';
+
+      galleryPhotos.forEach((item, index) => {
+        const card = document.createElement('div');
+        card.className = 'polaroid-card flex flex-col justify-between';
+        card.style.transform = `rotate(${item.tilt})`;
+
+        const imgId = `gallery-img-${index}`;
+        const fallbackUrl = `https://placehold.co/500x620/1d1030/ffc2d9?text=${encodeURIComponent(item.file)}`;
+
+        card.innerHTML = `
+          <div class="relative w-full aspect-[4/5] rounded-lg overflow-hidden bg-[#160b24] cursor-pointer group" onclick="openLightbox('${imgId}', '${item.caption} (${item.file})')">
+            <img
+              id="${imgId}"
+              src="${item.file}"
+              alt="${item.caption}"
+              class="w-full h-full object-cover transition duration-500 group-hover:scale-105"
+              onerror="this.onerror=null; this.src='${fallbackUrl}';"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition flex items-end justify-center pb-2">
+              <span class="text-xs text-pink-100 bg-black/50 px-2.5 py-1 rounded-full">Tap to zoom</span>
+            </div>
+          </div>
+          <div class="pt-3 flex flex-col items-center gap-2">
+            <p class="font-serif-romantic italic text-lg text-pink-100 leading-none">${item.caption}</p>
+            <p class="text-[11px] text-pink-200/55">${item.file}</p>
+            <label class="cursor-pointer text-[11px] px-3 py-1 rounded-full border border-pink-200/30 text-pink-100/90 hover:bg-pink-400/20 transition">
+              Upload / Replace
+              <input type="file" accept="image/*" class="hidden" onchange="replacePhoto(event, '${imgId}')" />
+            </label>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function replacePhoto(event, imgId) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const img = document.getElementById(imgId);
+        if (img) img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function openLightbox(imgId, caption) {
+      const src = document.getElementById(imgId).src;
+      document.getElementById('lightbox-img').src = src;
+      document.getElementById('lightbox-caption').textContent = caption;
+      const lb = document.getElementById('lightbox');
+      lb.classList.remove('hidden');
+      lb.classList.add('flex');
+    }
+
+    function closeLightbox(event) {
+      if (event && event.target.id === 'lightbox-img') return;
+      const lb = document.getElementById('lightbox');
+      lb.classList.add('hidden');
+      lb.classList.remove('flex');
+    }
+
+    /* =====================================================================
+       6. Envelope & Gift Box Interactions
+    ===================================================================== */
+    function openEnvelope() {
+      const env = document.getElementById('envelope');
+      env.classList.add('open');
+      setTimeout(() => {
+        document.getElementById('letter-content').classList.remove('hidden');
+      }, 450);
+    }
+
+    function openGift() {
+      const box = document.getElementById('gift-box');
+      if (box.classList.contains('opened')) return;
+      box.classList.add('opened');
+      document.getElementById('gift-message').classList.remove('hidden');
+      spawnSakuraShower(85);
+    }
+
+    function replaySurprise() {
+      // Reset interactive states
+      initBalloons();
+      candlesBlown = false;
+      document.querySelectorAll('.flame').forEach(f => f.classList.remove('out'));
+      document.getElementById('wish-revealed').classList.add('hidden');
+      document.getElementById('cake-subtitle').textContent = 'Close your eyes, think of something wonderful, and tap the cake to blow out the candles.';
+      document.querySelectorAll('.flip-card').forEach(c => c.classList.remove('flipped'));
+      document.getElementById('envelope').classList.remove('open');
+      document.getElementById('letter-content').classList.add('hidden');
+      document.getElementById('gift-box').classList.remove('opened');
+      document.getElementById('gift-message').classList.add('hidden');
+      goToStep(0);
+    }
+
+    /* =====================================================================
+       7. Initialize App on Load
+    ===================================================================== */
+    window.addEventListener('load', () => {
+      initSky();
+      animateSky();
+      renderProgressDots();
+      initBalloons();
+      initGallery();
+    });
+  </script>
+</body>
+</html>
